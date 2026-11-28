@@ -62,7 +62,7 @@ export const ResultModal: React.FC<ResultModalProps> = ({
           </Text>
 
           <Text style={[styles.subtitle, { color: colors.textSecondary }]}>
-            Sum Sweep #{puzzleNumber}
+            Sum Sweep #{Math.max(1, puzzleNumber)}
           </Text>
 
           <View

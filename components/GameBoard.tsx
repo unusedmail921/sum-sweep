@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View, Text } from 'react-native';
 import { ColorPalette, GAME_CONFIG } from '../theme';
 import { Puzzle } from '../game';
 import { GridCell } from './GridCell';
@@ -110,7 +110,7 @@ export const GameBoard: React.FC<GameBoardProps> = ({
               },
             ]}
           >
-            <View />
+            <Text style={[styles.sigmaText, { color: colors.textMuted }]}>Σ</Text>
           </View>
         </View>
       </View>
@@ -136,8 +136,12 @@ const styles = StyleSheet.create({
   cornerInner: {
     borderRadius: 12,
     borderWidth: 1,
-    borderStyle: 'dashed',
+    borderStyle: 'solid',
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  sigmaText: {
+    fontSize: 16,
+    fontWeight: '700',
   },
 });

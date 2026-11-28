@@ -9,6 +9,8 @@ import {
   TouchableOpacity,
   Text,
   ActivityIndicator,
+  Platform,
+  StatusBar as RNStatusBar,
 } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { lightColors, darkColors, GAME_CONFIG } from '../theme';
@@ -247,7 +249,20 @@ export const GameScreen: React.FC<GameScreenProps> = ({ initialDateString }) => 
     const nextMask = selectedMask.map((row) => [...row]);
     nextMask[r][c] = !nextMask[r][c];
     setSelectedMask(nextMask);
-    persistState({ selectedMask: nextMask });
+
+    // Invalidate row and column status to neutral since selection has changed
+    const nextRowResults = [...rowResults];
+    const nextColResults = [...colResults];
+    nextRowResults[r] = 'neutral';
+    nextColResults[c] = 'neutral';
+    setRowResults(nextRowResults);
+    setColResults(nextColResults);
+
+    persistState({
+      selectedMask: nextMask,
+      rowResults: nextRowResults,
+      colResults: nextColResults,
+    });
   };
 
   const handleCheck = async () => {
@@ -335,8 +350,16 @@ export const GameScreen: React.FC<GameScreenProps> = ({ initialDateString }) => 
     playSound('tap', settings.soundEnabled);
     triggerCellTapHaptic(settings.hapticsEnabled);
     const empty = createEmptySelection(GAME_CONFIG.GRID_SIZE);
+    const neutralRows: TargetStatus[] = Array(GAME_CONFIG.GRID_SIZE).fill('neutral');
+    const neutralCols: TargetStatus[] = Array(GAME_CONFIG.GRID_SIZE).fill('neutral');
     setSelectedMask(empty);
-    persistState({ selectedMask: empty });
+    setRowResults(neutralRows);
+    setColResults(neutralCols);
+    persistState({
+      selectedMask: empty,
+      rowResults: neutralRows,
+      colResults: neutralCols,
+    });
   };
 
   const handleShare = async () => {
@@ -492,6 +515,8 @@ export const GameScreen: React.FC<GameScreenProps> = ({ initialDateString }) => 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    paddingTop: Platform.OS === 'android' ? (RNStatusBar.currentHeight ?? 24) + 8 : 0,
+    paddingBottom: Platform.OS === 'android' ? 16 : 0,
   },
   loadingCenter: {
     alignItems: 'center',
@@ -500,7 +525,7 @@ const styles = StyleSheet.create({
   scrollContent: {
     flexGrow: 1,
     justifyContent: 'space-between',
-    paddingBottom: 24,
+    paddingBottom: Platform.OS === 'android' ? 16 : 24,
   },
   bannerWrapper: {
     alignItems: 'center',

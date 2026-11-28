@@ -15,8 +15,9 @@ export function generateShareText(
   snapshots: CheckSnapshot[],
   isWin: boolean,
 ): string {
+  const displayNum = Math.max(1, puzzleNumber);
   const score = isWin ? `${checksUsed}/${maxChecks}` : `X/${maxChecks}`;
-  const header = `Sum Sweep #${puzzleNumber} ${score}`;
+  const header = `Sum Sweep #${displayNum} ${score}`;
 
   if (!snapshots || snapshots.length === 0) {
     return header;
@@ -39,8 +40,9 @@ export function generateDetailedShareText(
   snapshots: CheckSnapshot[],
   isWin: boolean,
 ): string {
+  const displayNum = Math.max(1, puzzleNumber);
   const score = isWin ? `${checksUsed}/${maxChecks}` : `X/${maxChecks}`;
-  const header = `Sum Sweep #${puzzleNumber} ${score}`;
+  const header = `Sum Sweep #${displayNum} ${score}`;
 
   if (!snapshots || snapshots.length === 0) {
     return header;

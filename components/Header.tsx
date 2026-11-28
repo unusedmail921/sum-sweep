@@ -19,12 +19,14 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenStats,
   onOpenSettings,
 }) => {
+  const displayPuzzleNumber = Math.max(1, puzzleNumber);
+
   return (
     <View style={styles.container}>
       <View style={styles.left}>
         <Text style={[styles.title, { color: colors.text }]}>Sum Sweep</Text>
         <Text style={[styles.subtitle, { color: colors.textSecondary }]}>
-          Puzzle #{puzzleNumber} • {dateString}
+          Puzzle #{displayPuzzleNumber} • {dateString}
         </Text>
       </View>
       <View style={styles.actions}>
