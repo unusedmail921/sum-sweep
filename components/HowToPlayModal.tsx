@@ -51,81 +51,133 @@ export const HowToPlayModal: React.FC<HowToPlayModalProps> = ({
 
           <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
             <Text style={[styles.summary, { color: colors.textSecondary }]}>
-              Sum Sweep is a daily logic puzzle. Find the hidden numbers that satisfy every row and column sum!
+              Tap numbers on the 5×5 grid so that the selected numbers in every row and column add up to the target at the edge.
             </Text>
 
-            {/* Rule 1 */}
+            {/* Step 1 */}
             <View style={styles.ruleCard}>
               <View style={[styles.ruleNumber, { backgroundColor: colors.primary }]}>
                 <Text style={styles.ruleNumberText}>1</Text>
               </View>
               <View style={styles.ruleBody}>
                 <Text style={[styles.ruleHeading, { color: colors.text }]}>
-                  Select Digits in the Grid
+                  Tap Cells to Select or Deselect
                 </Text>
                 <Text style={[styles.ruleDesc, { color: colors.textSecondary }]}>
-                  Tap any cell in the 5x5 grid to select or deselect it. Numbers range from 1 to 9.
+                  Selected cells turn <Text style={{ fontWeight: '700', color: colors.primary }}>blue</Text> and count toward <Text style={{ fontWeight: '700', color: colors.text }}>both</Text> their row and column totals. Tap again to unselect.
                 </Text>
               </View>
             </View>
 
-            {/* Rule 2 */}
+            {/* Step 2 */}
             <View style={styles.ruleCard}>
               <View style={[styles.ruleNumber, { backgroundColor: colors.primary }]}>
                 <Text style={styles.ruleNumberText}>2</Text>
               </View>
               <View style={styles.ruleBody}>
                 <Text style={[styles.ruleHeading, { color: colors.text }]}>
-                  Match Edge Target Sums
+                  Read the Edge Target Boxes
                 </Text>
                 <Text style={[styles.ruleDesc, { color: colors.textSecondary }]}>
-                  The selected numbers in each row must add up to that row’s target (shown on the right). The same applies to each column (shown at the bottom).
+                  The <Text style={{ fontWeight: '700', color: colors.text }}>top number</Text> is the goal sum. The <Text style={{ fontWeight: '700', color: colors.text }}>small bottom number</Text> shows your live total so far.
                 </Text>
               </View>
             </View>
 
-            {/* Rule 3 */}
+            {/* Step 3 */}
             <View style={styles.ruleCard}>
               <View style={[styles.ruleNumber, { backgroundColor: colors.primary }]}>
                 <Text style={styles.ruleNumberText}>3</Text>
               </View>
               <View style={styles.ruleBody}>
                 <Text style={[styles.ruleHeading, { color: colors.text }]}>
-                  Press CHECK to Validate
+                  Press CHECK (6 Tries)
                 </Text>
                 <Text style={[styles.ruleDesc, { color: colors.textSecondary }]}>
-                  Targets turn green with a ✓ when their sum matches, or red with a ✗ if incorrect. You have 6 checks per puzzle.
+                  Matched edges turn <Text style={{ fontWeight: '700', color: colors.correct }}>Green ✓</Text> and mismatched ones turn <Text style={{ fontWeight: '700', color: colors.incorrect }}>Red ✗</Text>. Match all rows & columns before running out of 6 checks!
                 </Text>
               </View>
             </View>
 
-            {/* Visual Mini Example */}
+            {/* Visual 2x2 Grid Example */}
             <View style={[styles.exampleBox, { backgroundColor: colors.surfaceSubtle, borderColor: colors.border }]}>
-              <Text style={[styles.exampleTitle, { color: colors.text }]}>EXAMPLE (Row Target: 10)</Text>
-              <View style={styles.exampleRow}>
-                <View style={[styles.miniCell, styles.miniSelected, { backgroundColor: colors.selectedCell }]}>
-                  <Text style={styles.miniTextWhite}>4</Text>
+              <Text style={[styles.exampleTitle, { color: colors.text }]}>MINI EXAMPLE</Text>
+
+              <View style={styles.miniGrid}>
+                {/* Row 1: 4 (sel) + 6 (sel) = 10 */}
+                <View style={styles.miniGridRow}>
+                  <View style={[styles.miniCell, styles.miniSelected, { backgroundColor: colors.selectedCell }]}>
+                    <Text style={styles.miniTextWhite}>4</Text>
+                  </View>
+                  <View style={[styles.miniCell, styles.miniSelected, { backgroundColor: colors.selectedCell }]}>
+                    <Text style={styles.miniTextWhite}>6</Text>
+                  </View>
+                  <View style={[styles.miniTargetBadge, { backgroundColor: colors.correct }]}>
+                    <Text style={styles.miniTargetTop}>10✓</Text>
+                    <Text style={styles.miniTargetSub}>10</Text>
+                  </View>
                 </View>
-                <View style={[styles.miniCell, { backgroundColor: colors.unselectedCell, borderColor: colors.border }]}>
-                  <Text style={[styles.miniTextDark, { color: colors.text }]}>8</Text>
+
+                {/* Row 2: 5 (unsel) + 2 (sel) = 2 */}
+                <View style={styles.miniGridRow}>
+                  <View style={[styles.miniCell, { backgroundColor: colors.unselectedCell, borderColor: colors.borderStrong }]}>
+                    <Text style={[styles.miniTextDark, { color: colors.text }]}>5</Text>
+                  </View>
+                  <View style={[styles.miniCell, styles.miniSelected, { backgroundColor: colors.selectedCell }]}>
+                    <Text style={styles.miniTextWhite}>2</Text>
+                  </View>
+                  <View style={[styles.miniTargetBadge, { backgroundColor: colors.correct }]}>
+                    <Text style={styles.miniTargetTop}>2✓</Text>
+                    <Text style={styles.miniTargetSub}>2</Text>
+                  </View>
                 </View>
-                <View style={[styles.miniCell, styles.miniSelected, { backgroundColor: colors.selectedCell }]}>
-                  <Text style={styles.miniTextWhite}>6</Text>
-                </View>
-                <Text style={[styles.mathEqual, { color: colors.text }]}>=</Text>
-                <View style={[styles.miniTarget, { backgroundColor: colors.correct }]}>
-                  <Text style={styles.miniTargetText}>10 ✓</Text>
+
+                {/* Bottom Col Targets: Col 1 = 4, Col 2 = 6+2=8 */}
+                <View style={styles.miniGridRow}>
+                  <View style={[styles.miniTargetBadge, { backgroundColor: colors.correct }]}>
+                    <Text style={styles.miniTargetTop}>4✓</Text>
+                    <Text style={styles.miniTargetSub}>4</Text>
+                  </View>
+                  <View style={[styles.miniTargetBadge, { backgroundColor: colors.correct }]}>
+                    <Text style={styles.miniTargetTop}>8✓</Text>
+                    <Text style={styles.miniTargetSub}>8</Text>
+                  </View>
+                  <View style={[styles.miniCorner, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+                    <Text style={[styles.miniCornerText, { color: colors.textMuted }]}>Σ</Text>
+                  </View>
                 </View>
               </View>
+
               <Text style={[styles.exampleCaption, { color: colors.textSecondary }]}>
-                Selected 4 + 6 = 10 matches the row target!
+                Row 1: <Text style={{ fontWeight: '700', color: colors.text }}>4 + 6 = 10</Text>  •  Row 2: <Text style={{ fontWeight: '700', color: colors.text }}>2 = 2</Text>{'\n'}
+                Col 1: <Text style={{ fontWeight: '700', color: colors.text }}>4 = 4</Text>  •  Col 2: <Text style={{ fontWeight: '700', color: colors.text }}>6 + 2 = 8</Text>
               </Text>
+            </View>
+
+            {/* Quick Legend */}
+            <View style={styles.legendRow}>
+              <View style={styles.legendItem}>
+                <View style={[styles.legendDot, { backgroundColor: colors.selectedCell }]} />
+                <Text style={[styles.legendLabel, { color: colors.textSecondary }]}>Selected</Text>
+              </View>
+              <View style={styles.legendItem}>
+                <View style={[styles.legendDot, { backgroundColor: colors.correct }]} />
+                <Text style={[styles.legendLabel, { color: colors.textSecondary }]}>Match ✓</Text>
+              </View>
+              <View style={styles.legendItem}>
+                <View style={[styles.legendDot, { backgroundColor: colors.incorrect }]} />
+                <Text style={[styles.legendLabel, { color: colors.textSecondary }]}>Wrong ✗</Text>
+              </View>
+              <View style={styles.legendItem}>
+                <View style={[styles.legendDot, { backgroundColor: colors.solutionCell }]} />
+                <Text style={[styles.legendLabel, { color: colors.textSecondary }]}>Solution</Text>
+              </View>
             </View>
 
             {/* Daily note */}
             <View style={[styles.noteBox, { backgroundColor: colors.surfaceSubtle }]}>
               <Text style={[styles.noteText, { color: colors.textSecondary }]}>
-                🗓️ Everyone gets the exact same daily puzzle. Locks at completion until local midnight.
+                🗓️ One new daily puzzle every day at midnight — everyone gets the exact same board!
               </Text>
             </View>
           </ScrollView>
@@ -170,7 +222,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginBottom: 12,
+    marginBottom: 10,
   },
   title: {
     fontSize: 18,
@@ -189,23 +241,23 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   scrollContent: {
-    paddingBottom: 16,
+    paddingBottom: 12,
   },
   summary: {
-    fontSize: 14,
-    lineHeight: 20,
-    marginBottom: 16,
+    fontSize: 13.5,
+    lineHeight: 19,
+    marginBottom: 14,
   },
   ruleCard: {
     flexDirection: 'row',
     alignItems: 'flex-start',
     gap: 12,
-    marginBottom: 16,
+    marginBottom: 13,
   },
   ruleNumber: {
-    width: 26,
-    height: 26,
-    borderRadius: 13,
+    width: 24,
+    height: 24,
+    borderRadius: 12,
     alignItems: 'center',
     justifyContent: 'center',
     marginTop: 2,
@@ -213,13 +265,13 @@ const styles = StyleSheet.create({
   ruleNumberText: {
     color: '#FFFFFF',
     fontWeight: '800',
-    fontSize: 13,
+    fontSize: 12,
   },
   ruleBody: {
     flex: 1,
   },
   ruleHeading: {
-    fontSize: 15,
+    fontSize: 14.5,
     fontWeight: '700',
     marginBottom: 2,
   },
@@ -230,26 +282,30 @@ const styles = StyleSheet.create({
   exampleBox: {
     borderRadius: 14,
     borderWidth: 1,
-    padding: 14,
-    marginVertical: 10,
+    padding: 12,
+    marginVertical: 8,
     alignItems: 'center',
   },
   exampleTitle: {
-    fontSize: 12,
+    fontSize: 11.5,
     fontWeight: '800',
-    letterSpacing: 0.5,
+    letterSpacing: 0.6,
     marginBottom: 10,
   },
-  exampleRow: {
+  miniGrid: {
+    gap: 6,
+    alignItems: 'center',
+  },
+  miniGridRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
+    gap: 6,
   },
   miniCell: {
-    width: 34,
-    height: 34,
-    borderRadius: 8,
-    borderWidth: 1,
+    width: 38,
+    height: 38,
+    borderRadius: 9,
+    borderWidth: 1.5,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -265,31 +321,69 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     fontSize: 16,
   },
-  mathEqual: {
-    fontSize: 16,
-    fontWeight: '800',
-  },
-  miniTarget: {
-    paddingHorizontal: 8,
-    height: 34,
-    borderRadius: 8,
+  miniTargetBadge: {
+    width: 38,
+    height: 38,
+    borderRadius: 9,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  miniTargetText: {
+  miniTargetTop: {
     color: '#FFFFFF',
     fontWeight: '800',
-    fontSize: 14,
+    fontSize: 11.5,
+    lineHeight: 13,
+  },
+  miniTargetSub: {
+    color: 'rgba(255,255,255,0.9)',
+    fontWeight: '600',
+    fontSize: 9.5,
+    lineHeight: 11,
+  },
+  miniCorner: {
+    width: 38,
+    height: 38,
+    borderRadius: 9,
+    borderWidth: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  miniCornerText: {
+    fontSize: 13,
+    fontWeight: '700',
   },
   exampleCaption: {
-    fontSize: 12,
-    marginTop: 8,
+    fontSize: 11.5,
+    lineHeight: 17,
+    marginTop: 10,
     textAlign: 'center',
+  },
+  legendRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    alignItems: 'center',
+    marginTop: 6,
+    marginBottom: 8,
+    paddingHorizontal: 4,
+  },
+  legendItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+  },
+  legendDot: {
+    width: 10,
+    height: 10,
+    borderRadius: 5,
+  },
+  legendLabel: {
+    fontSize: 11.5,
+    fontWeight: '600',
   },
   noteBox: {
     borderRadius: 12,
-    padding: 12,
-    marginTop: 8,
+    padding: 10,
+    marginTop: 4,
   },
   noteText: {
     fontSize: 12,
@@ -297,7 +391,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   playButton: {
-    marginTop: 12,
+    marginTop: 10,
     paddingVertical: 14,
     borderRadius: 14,
     alignItems: 'center',

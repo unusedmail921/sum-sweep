@@ -34,17 +34,17 @@ export const GameBoard: React.FC<GameBoardProps> = ({
 }) => {
   const size = GAME_CONFIG.GRID_SIZE;
   // Total 6 columns: 5 grid cells + 1 target badge column
-  // Account for padding and gaps
-  const gap = 6;
+  // Account for padding and 5 gaps between 6 columns
+  const gap = 8;
   const paddingHorizontal = 16;
   const availableWidth = containerWidth - paddingHorizontal * 2;
   const computedCellSize = Math.max(
     GAME_CONFIG.MIN_TOUCH_TARGET,
-    Math.min(Math.floor((availableWidth - gap * (size + 1)) / (size + 1)), 56),
+    Math.min(Math.floor((availableWidth - gap * size) / (size + 1)), 56),
   );
 
   return (
-    <View style={styles.boardContainer}>
+    <View style={[styles.boardContainer, { gap }]}>
       {/* 5 Rows of Grid Cells + Row Targets on the right */}
       {puzzle.grid.map((row, r) => (
         <View key={`row-${r}`} style={[styles.row, { gap }]}>
@@ -76,7 +76,7 @@ export const GameBoard: React.FC<GameBoardProps> = ({
       ))}
 
       {/* Bottom Row: 5 Column Targets + Corner Spacer */}
-      <View style={[styles.row, { gap, marginTop: gap }]}>
+      <View style={[styles.row, { gap }]}>
         {puzzle.targetColSums.map((target, c) => (
           <TargetBadge
             key={`col-target-${c}`}
